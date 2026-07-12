@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: eurosofa-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: OPENAI_IMAGE_MODEL
+        value: gpt-image-1
+      - key: HEYGEN_TEST_MODE
+        value: "true"
